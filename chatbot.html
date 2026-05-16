@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sangam AI Chatbot — Your intelligent conversational assistant">
+    <title>Sangam — AI Chatbot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="chatbot.css">
+</head>
+<body>
+    <!-- Animated background -->
+    <div class="bg-canvas" aria-hidden="true">
+        <div class="blob b1"></div>
+        <div class="blob b2"></div>
+        <div class="blob b3"></div>
+    </div>
+
+    <!-- App Shell -->
+    <div class="app" id="app">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                            <circle cx="14" cy="14" r="12" stroke="url(#sg)" stroke-width="2.5"/>
+                            <path d="M9 14 L14 9 L19 14 L14 19Z" fill="url(#sg)"/>
+                            <defs>
+                                <linearGradient id="sg" x1="0" y1="0" x2="28" y2="28">
+                                    <stop offset="0%" stop-color="#a78bfa"/>
+                                    <stop offset="100%" stop-color="#6366f1"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <span class="logo-text">Sangam</span>
+                </div>
+                <button class="icon-btn sidebar-toggle" id="new-chat-btn" title="New Chat" onclick="newChat()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+            </div>
+
+            <div class="sidebar-section-label">Today</div>
+            <div class="history-list" id="history-list">
+                <div class="history-item active" id="history-item-0" onclick="loadChat(0)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    <span>New Conversation</span>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="user-pill">
+                    <div class="user-avatar">U</div>
+                    <div class="user-info">
+                        <span class="user-name">Guest User</span>
+                        <span class="user-plan">Free Plan</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-main" id="chat-main">
+            <!-- Top bar -->
+            <header class="topbar">
+                <button class="icon-btn menu-btn" id="menu-btn" onclick="toggleSidebar()" title="Toggle sidebar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+                <div class="topbar-title">
+                    <div class="bot-status-dot"></div>
+                    <span>Sangam AI</span>
+                </div>
+                <button class="icon-btn" title="Clear chat" onclick="clearChat()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3,6 5,6 21,6"/><path d="M19,6l-1,14a2,2,0,0,1-2,2H8a2,2,0,0,1-2-2L5,6"/><path d="M10,11v6M14,11v6"/><path d="M9,6V4a1,1,0,0,1,1-1h4a1,1,0,0,1,1,1v2"/></svg>
+                </button>
+            </header>
+
+            <!-- Messages -->
+            <div class="messages-area" id="messages-area">
+                <!-- Welcome screen -->
+                <div class="welcome-screen" id="welcome-screen">
+                    <div class="welcome-logo">
+                        <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+                            <circle cx="28" cy="28" r="26" stroke="url(#wg)" stroke-width="3"/>
+                            <path d="M18 28 L28 18 L38 28 L28 38Z" fill="url(#wg)"/>
+                            <defs>
+                                <linearGradient id="wg" x1="0" y1="0" x2="56" y2="56">
+                                    <stop offset="0%" stop-color="#a78bfa"/>
+                                    <stop offset="100%" stop-color="#6366f1"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <h1 class="welcome-title">Hi, I'm Sangam!</h1>
+                    <p class="welcome-sub">Your intelligent AI assistant. Ask me anything — I'm here to help.</p>
+                    <div class="suggestion-grid">
+                        <button class="suggestion-card" onclick="sendSuggestion(this)">
+                            <span class="suggestion-icon">💡</span>
+                            <span>What can you do?</span>
+                        </button>
+                        <button class="suggestion-card" onclick="sendSuggestion(this)">
+                            <span class="suggestion-icon">🌐</span>
+                            <span>Tell me about AI</span>
+                        </button>
+                        <button class="suggestion-card" onclick="sendSuggestion(this)">
+                            <span class="suggestion-icon">📝</span>
+                            <span>Help me write something</span>
+                        </button>
+                        <button class="suggestion-card" onclick="sendSuggestion(this)">
+                            <span class="suggestion-icon">🔢</span>
+                            <span>Solve a math problem</span>
+                        </button>
+                        <button class="suggestion-card" onclick="sendSuggestion(this)">
+                            <span class="suggestion-icon">🌍</span>
+                            <span>Explain something complex</span>
+                        </button>
+                        <button class="suggestion-card" onclick="sendSuggestion(this)">
+                            <span class="suggestion-icon">😄</span>
+                            <span>Tell me a joke</span>
+                        </button>
+                    </div>
+                </div>
+                <!-- Messages rendered here by JS -->
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-area">
+                <div class="input-bar" id="input-bar">
+                    <textarea
+                        id="user-input"
+                        class="chat-input"
+                        placeholder="Message Sangam..."
+                        rows="1"
+                        maxlength="2000"
+                        onkeydown="handleKey(event)"
+                        oninput="autoResize(this)"
+                    ></textarea>
+                    <div class="input-actions">
+                        <span class="char-count" id="char-count">0 / 2000</span>
+                        <button class="send-btn" id="send-btn" onclick="sendMessage()" title="Send message" disabled>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <p class="input-disclaimer">Sangam may make mistakes. Verify important information.</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="chatbot.js"></script>
+</body>
+</html>

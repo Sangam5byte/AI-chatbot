@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sangam - Secure user authentication portal">
+    <title>Sangam — Sign In</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-blobs" aria-hidden="true">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+    <main class="auth-container" id="auth-container">
+        <div class="auth-card" id="auth-card">
+            <div class="brand">
+                <div class="brand-icon" id="brand-icon">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="url(#grad)" stroke-width="3"/><path d="M14 20 L20 14 L26 20 L20 26Z" fill="url(#grad)"/><defs><linearGradient id="grad" x1="0" y1="0" x2="40" y2="40"><stop offset="0%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#6366f1"/></linearGradient></defs></svg>
+                </div>
+                <h1 class="brand-name">Sangam</h1>
+                <p class="brand-tagline" id="auth-tagline">Welcome back! Sign in to continue.</p>
+            </div>
+            <div class="tab-switcher" role="tablist">
+                <button class="tab active" id="tab-signin" role="tab" aria-selected="true" onclick="switchTab('signin')">Sign In</button>
+                <button class="tab" id="tab-signup" role="tab" aria-selected="false" onclick="switchTab('signup')">Sign Up</button>
+                <div class="tab-indicator" id="tab-indicator"></div>
+            </div>
+            <!-- Sign In -->
+            <form class="auth-form visible" id="form-signin" novalidate onsubmit="handleSignIn(event)">
+                <div class="input-group"><label for="signin-email">Email</label><div class="input-wrapper"><svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><polyline points="22,5 12,13 2,5"/></svg><input type="email" id="signin-email" placeholder="you@example.com" required></div><span class="input-error" id="signin-email-error"></span></div>
+                <div class="input-group"><label for="signin-password">Password</label><div class="input-wrapper"><svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><input type="password" id="signin-password" placeholder="••••••••" required><button type="button" class="toggle-password" onclick="togglePassword('signin-password',this)" aria-label="Show password"><svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-closed hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button></div><span class="input-error" id="signin-password-error"></span></div>
+                <div class="form-options"><label class="checkbox-label" for="remember-me"><input type="checkbox" id="remember-me"><span class="custom-checkbox"></span>Remember me</label><a href="#" class="forgot-link" onclick="showForgotPassword(event)">Forgot password?</a></div>
+                <button type="submit" class="btn-primary" id="btn-signin"><span class="btn-text">Sign In</span><span class="btn-loader hidden" id="signin-loader"><svg class="spinner" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="31.4 31.4" stroke-linecap="round"/></svg></span></button>
+                <div class="divider"><span>or continue with</span></div>
+                <div class="social-buttons"><button type="button" class="btn-social" id="btn-google"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>Google</button><button type="button" class="btn-social" id="btn-github"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>GitHub</button></div>
+            </form>
+            <!-- Sign Up -->
+            <form class="auth-form" id="form-signup" novalidate onsubmit="handleSignUp(event)">
+                <div class="input-group"><label for="signup-name">Full Name</label><div class="input-wrapper"><svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><input type="text" id="signup-name" placeholder="John Doe" required></div><span class="input-error" id="signup-name-error"></span></div>
+                <div class="input-group"><label for="signup-email">Email</label><div class="input-wrapper"><svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><polyline points="22,5 12,13 2,5"/></svg><input type="email" id="signup-email" placeholder="you@example.com" required></div><span class="input-error" id="signup-email-error"></span></div>
+                <div class="input-group"><label for="signup-password">Password</label><div class="input-wrapper"><svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><input type="password" id="signup-password" placeholder="••••••••" required oninput="checkPasswordStrength(this.value)"><button type="button" class="toggle-password" onclick="togglePassword('signup-password',this)" aria-label="Show password"><svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-closed hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button></div><div class="password-strength" id="password-strength"><div class="strength-bars"><div class="strength-bar" id="str-bar-1"></div><div class="strength-bar" id="str-bar-2"></div><div class="strength-bar" id="str-bar-3"></div><div class="strength-bar" id="str-bar-4"></div></div><span class="strength-text" id="strength-text"></span></div><span class="input-error" id="signup-password-error"></span></div>
+                <div class="input-group"><label for="signup-confirm">Confirm Password</label><div class="input-wrapper"><svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><input type="password" id="signup-confirm" placeholder="••••••••" required><button type="button" class="toggle-password" onclick="togglePassword('signup-confirm',this)" aria-label="Show password"><svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-closed hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button></div><span class="input-error" id="signup-confirm-error"></span></div>
+                <label class="checkbox-label" for="agree-terms" style="margin-bottom:4px"><input type="checkbox" id="agree-terms" required><span class="custom-checkbox"></span>I agree to the <a href="#" class="link-inline">Terms</a> &amp; <a href="#" class="link-inline">Privacy Policy</a></label>
+                <button type="submit" class="btn-primary" id="btn-signup"><span class="btn-text">Create Account</span><span class="btn-loader hidden" id="signup-loader"><svg class="spinner" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="31.4 31.4" stroke-linecap="round"/></svg></span></button>
+                <div class="divider"><span>or continue with</span></div>
+                <div class="social-buttons"><button type="button" class="btn-social"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>Google</button><button type="button" class="btn-social"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>GitHub</button></div>
+            </form>
+            <!-- Forgot Password -->
+            <form class="auth-form" id="form-forgot" novalidate onsubmit="handleForgotPassword(event)">
+                <button type="button" class="back-btn" onclick="backToSignIn()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12,19 5,12 12,5"/></svg>Back to Sign In</button>
+                <div class="forgot-header"><h2>Reset Password</h2><p>Enter your email and we'll send a reset link.</p></div>
+                <div class="input-group"><label for="forgot-email">Email</label><div class="input-wrapper"><svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><polyline points="22,5 12,13 2,5"/></svg><input type="email" id="forgot-email" placeholder="you@example.com" required></div><span class="input-error" id="forgot-email-error"></span></div>
+                <button type="submit" class="btn-primary" id="btn-forgot"><span class="btn-text">Send Reset Link</span><span class="btn-loader hidden" id="forgot-loader"><svg class="spinner" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="31.4 31.4" stroke-linecap="round"/></svg></span></button>
+            </form>
+            <!-- Success -->
+            <div class="success-message hidden" id="success-message">
+                <div class="success-icon"><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#34d399" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="8,12 11,15 16,9"/></svg></div>
+                <h2 id="success-title">Success!</h2><p id="success-text">You have been signed in successfully.</p>
+                <button type="button" class="btn-primary" onclick="resetToSignIn()" style="margin-top:16px">Continue</button>
+            </div>
+        </div>
+        <p class="footer-text">&copy; 2026 Sangam. All rights reserved.</p>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
